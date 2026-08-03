@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="marker_id" default="150"/>
+  <arg name="marker_size" default="0.26"/>
+  <arg name="spawn_target" default="true"/>
+  <arg name="show_rviz" default="true"/>
+  <arg name="teleop" default="false"/>
+  <arg name="target_x" default="1.5"/>
+  <arg name="target_y" default="0.0"/>
+  <arg name="target_z" default="0.01"/>
+
+  <node if="$(arg spawn_target)" pkg="gazebo_ros" type="spawn_model"
+        name="spawn_task3_follow_cart" output="screen"
+        args="-file $(find tiago_course_project)/models/task3_follow_cart.sdf -sdf -model task3_follow_cart -x $(arg target_x) -y $(arg target_y) -z $(arg target_z) -Y 3.14159"/>
+
+  <node pkg="aruco_ros" type="single" name="aruco_single" output="log">
+    <remap from="/camera_info" to="/xtion/rgb/camera_info"/>
+    <remap from="/image" to="/xtion/rgb/image_rect_color"/>
+    <remap from="/tf" to="/task3_aruco_private_tf"/>
+    <param name="image_is_rectified" value="true"/>
+    <param name="marker_size" value="$(arg marker_size)"/>
+    <param name="marker_id" value="$(arg marker_id)"/>
+    <param name="reference_frame" value="xtion_rgb_optical_frame"/>
+    <param name="camera_frame" value="xtion_rgb_optical_frame"/>
+    <param name="marker_frame" value="aruco_frame"/>
+  </node>
+
+  <node unless="$(arg teleop)" pkg="tiago_course_project"
+        type="aruco_moving_target.py" name="aruco_moving_target" output="screen">
+    <param name="initial_x" value="$(arg target_x)"/>
+    <param name="initial_y" value="$(arg target_y)"/>
+    <param name="initial_z" value="0.0"/>
+    <param name="path_speed" value="0.075"/>
+    <param name="robot_model" value="tiago_dual"/>
+    <param name="max_beacon_yaw_rate" value="0.55"/>
+    <param name="near_hold_distance" value="1.00"/>
+    <param name="far_hold_distance" value="1.48"/>
+  </node>
+
+  <node if="$(arg show_rviz)" pkg="rviz" type="rviz"
+        name="task3_aruco_rviz" required="false"
+        args="-d $(find tiago_course_project)/config/task3_aruco.rviz"/>
+</launch>

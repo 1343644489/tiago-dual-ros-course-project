@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="task3_follow_cart">
+    <static>false</static>
+    <gravity>false</gravity>
+    <kinematic>true</kinematic>
+    <link name="base_link">
+      <!-- Main Chassis Box (detectable by laser scan at Z = 0.095m) -->
+      <visual name="chassis_visual">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.45 0.35 0.30</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.3 0.6 1</ambient>
+          <diffuse>0.1 0.4 0.8 1</diffuse>
+          <specular>0.2 0.2 0.2 1</specular>
+        </material>
+      </visual>
+      <collision name="chassis_collision">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.45 0.35 0.30</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Vertical Post -->
+      <visual name="post_visual">
+        <pose>0 0 0.75 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.03</radius>
+            <length>0.90</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.6 0.6 0.6 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Board backing for marker -->
+      <visual name="board_visual">
+        <pose>0.035 0 1.20 0 0 0</pose>
+        <geometry>
+          <box>
+            <!-- White quiet-zone around the ArUco black border. -->
+            <size>0.02 0.36 0.36</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1.0 1.0 1.0 1</ambient>
+          <diffuse>1.0 1.0 1.0 1</diffuse>
+          <emissive>0.35 0.35 0.35 1</emissive>
+        </material>
+      </visual>
+
+      <!-- ArUco Marker ID 150 Visual -->
+      <visual name="marker_visual">
+        <!-- Slightly offset on the front face of the board, rotated to face forward (+X) -->
+        <pose>0.046 0 1.20 0 1.5707963 0</pose>
+        <geometry>
+          <box>
+            <size>0.26 0.26 0.002</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://aruco_marker_12cm_150/material/scripts</uri>
+            <uri>model://aruco_marker_12cm_150/material/textures</uri>
+            <name>Aruco/aruco_marker_12cm_150</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

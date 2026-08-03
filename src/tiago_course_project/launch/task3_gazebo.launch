@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <include file="$(find tiago_dual_gazebo)/launch/tiago_dual_gazebo.launch">
+    <arg name="world" value="small_office"/>
+    <arg name="public_sim" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="end_effector_left" value="pal-gripper"/>
+    <arg name="end_effector_right" value="pal-hey5"/>
+  </include>
+</launch>

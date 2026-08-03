@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>tiago_course_project</name>
+  <version>1.0.0</version>
+  <description>TIAGo Dual mapping, visual pick-and-place, and ArUco dynamic-follow course project.</description>
+
+  <maintainer email="student@example.com">ROS Course Project Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>aruco_ros</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>key_teleop</exec_depend>
+  <exec_depend>map_server</exec_depend>
+  <exec_depend>move_base_msgs</exec_depend>
+  <exec_depend>moveit_ros_planning_interface</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>play_motion_msgs</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+
+  <export/>
+</package>

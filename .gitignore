@@ -1,0 +1,22 @@
+# Catkin outputs
+build/
+devel/
+logs/
+.catkin_tools/
+
+# Python/editor caches
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+
+# Runtime maps and ROS/Gazebo files
+maps/small_office_demo/
+*.bag
+*.bag.active
+*.log
+.ros/
+
+# Office temporary files
+~$*.docx
+~$*.pptx

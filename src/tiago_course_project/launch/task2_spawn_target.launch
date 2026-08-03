@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_task2_green_block"
+        output="screen" required="true"
+        args="-file $(find tiago_course_project)/models/green_rectangle/green_rectangle.sdf -sdf -model my_target_cube -x -1.118 -y -6.778 -z 0.99"/>
+</launch>
